@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رياض الذكر — المصحف والتلاوة</title>
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --primary: #1b5e43;
+      --primary-light: #e8f3ee;
+      --text: #1c2420;
+      --muted: #5c6b64;
+      --border: #dce5e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.5rem;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: #fafcfb;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .player-box {
+      background-color: var(--primary-light);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .now-playing {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+      font-size: 1.05rem;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+
+    .surah-info {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    footer {
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.2rem 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer .author {
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>رياض الذكر</h1>
+    <p>منصة هادئة للمصحف والتلاوة الصوتية</p>
+  </header>
+
+  <main>
+    <section class="card" aria-label="مشغل التلاوة">
+      <div class="controls">
+        <div>
+          <label for="reciterSelect">اختر القارئ</label>
+          <select id="reciterSelect">
+            <option value="ar.alafasy">مشاري راشد العفاسي</option>
+            <option value="ar.husary">محمود خليل الحصري</option>
+            <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="surahSelect">اختر السورة</label>
+          <select id="surahSelect"></select>
+        </div>
+      </div>
+
+      <div class="player-box">
+        <div class="now-playing" id="nowPlaying">سورة الفاتحة — مشاري راشد العفاسي</div>
+        <audio id="audioPlayer" controls preload="none">
+          متصفحك لا يدعم عنصر تشغيل الصوت.
+        </audio>
+        <p class="surah-info" id="statusMessage">
+          اختر القارئ والسورة لبدء الاستماع عبر خدمة الصوتيات المتصلة.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="author">براء حسن</span>
+  </footer>
+
+  <script>
+    const surahs = [
+      "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+      "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
+      "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+      "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
+      "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
+      "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+      "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
+      "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
+      "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
+      "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
+      "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
+      "المسد", "الإخلاص", "الفلق", "الناس"
+    ];
+
+    const surahSelect = document.getElementById("surahSelect");
+    const reciterSelect = document.getElementById("reciterSelect");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const nowPlaying = document.getElementById("nowPlaying");
+    const statusMessage = document.getElementById("statusMessage");
+
+    surahs.forEach((name, index) => {
+      const option = document.createElement("option");
+      option.value = index + 1;
+      option.textContent = `${index + 1}. سورة ${name}`;
+      surahSelect.appendChild(option);
+    });
+
+    function updateAudioSource() {
+      const surahNum = Number(surahSelect.value);
+      const surahName = surahs[surahNum - 1];
+      const reciterCode = reciterSelect.value;
+      const reciterName = reciterSelect.options[reciterSelect.selectedIndex].text;
+
+      nowPlaying.textContent = `سورة ${surahName} — ${reciterName}`;
+      audioPlayer.src = `https://cdn.islamic.network/quran/audio-surah/128/${reciterCode}/${surahNum}.mp3`;
+      statusMessage.textContent = "جاهز للتشغيل. اضغط زر التشغيل للاستماع.";
+    }
+
+    audioPlayer.addEventListener("error", () => {
+      statusMessage.textContent = "تعذر تحميل الملف الصوتي حالياً؛ تأكد من الاتصال بالإنترنت أو جرّب قارئاً آخر.";
+    });
+
+    surahSelect.addEventListener("change", updateAudioSource);
+    reciterSelect.addEventListener("change", updateAudioSource);
+
+    updateAudioSource();
+  </script>
+</body>
+</html>
